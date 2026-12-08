@@ -1,70 +1,59 @@
-# Getting Started with Create React App
+# Employee Management System
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+**INT304: Web Design and Development | Week 5 Final Project**  
+Matthew Warren | The University of Arizona Global Campus
 
-## Available Scripts
+## Project Overview
 
-In the project directory, you can run:
+This React application builds on the Employee Management System developed during Weeks 1–4. The final project introduces centralized employee state management using Redux Toolkit, a simulated administrator login, responsive CSS3 styling, and an enhanced employee directory.
 
-### `npm start`
+## Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Add fictional employee records and view individual employee details.
+- Validate required fields, email formatting, and whitespace-only entries.
+- Search by employee name, job title, or department.
+- Filter by department and display employees alphabetically by full name.
+- Display total and matching employee counts and a message when no records match.
+- Manage employee state using Redux Toolkit and React-Redux.
+- Retain employee records and theme preferences using localStorage.
+- Demonstrate login, logout, and client-side route restrictions using React Router.
+- Switch between light and dark themes.
+- Adapt the dashboard layout to different screen widths using CSS Grid, Flexbox, and media queries.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Running the Application
 
-### `npm test`
+Open the project folder containing `package.json` in Visual Studio Code. Node.js and npm are required. For a fresh checkout, install the locked dependencies with `npm.cmd ci` in a Windows PowerShell terminal. If the dependencies are already installed, skip that command.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Run the following commands in the project terminal:
 
-### `npm run build`
+```powershell
+$env:HOST = "127.0.0.1"
+npm.cmd start
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Open `http://localhost:3000` in the browser. Use the same address on subsequent visits because browser localStorage is specific to the origin. Employee records are stored locally in each browser; records created during development are not included in the GitHub repository. New users can add their own fictional sample records.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Demonstration Login
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- Username: `admin`
+- Password: `Demo123!`
 
-### `npm run eject`
+Refreshing the application requires logging in again. These are public demonstration credentials, not real secrets.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## State Management
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+The Redux store is configured in `src/redux/store.js`, and the employee slice is defined in `src/redux/employeeSlice.js`. React-Redux's Provider makes the store available to the application. The application uses `useSelector` to read employee state and `useDispatch` to dispatch the add-employee action. React's `useEffect` synchronizes employee records with localStorage. Temporary login status, theme selection, search controls, and form inputs use React component state rather than Redux.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Security and Privacy Limitations
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+This is an educational, client-side prototype and is not suitable for production use. Authentication is simulated using hardcoded demonstration credentials. Client-side route restrictions can be bypassed and do not protect employee data stored in localStorage. Form validation improves data quality but does not establish a security boundary. Use fictional records only; never enter real employee information or credentials.
 
-## Learn More
+During development, a non-forced npm audit fix reduced the reported dependency vulnerabilities from 64 to 57 (4 low, 38 moderate, 14 high, and 1 critical). These counts reflect the last audit performed during development and may change. Remaining vulnerabilities, including findings involving the development toolchain and React Router, have not been resolved. Forced updates were avoided because npm reported potential breaking changes. The development server is restricted to the local computer to reduce network exposure; this does not eliminate the vulnerabilities.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Testing
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Manual testing confirmed employee creation, details navigation, persistence after refresh, successful and unsuccessful login attempts, logout, simulated route restrictions, theme switching and persistence, responsive resizing, search, filtering, sorting, employee counts, and form validation.
 
-### Code Splitting
+## Future Development
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Future improvements include employee editing and deletion, a secured backend and database, server-side authentication and authorization, secure session management, role-based access control, audit logging, and migration to maintained development tooling with updated dependencies. A production application would require additional security testing, privacy protections, and server-side validation before handling actual employee information.
